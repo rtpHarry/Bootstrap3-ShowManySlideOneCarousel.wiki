@@ -4,4 +4,4 @@ This is a sample showing how to configure the Bootstrap 3 carousel to show many 
 
 By default the code shows 4 panels on desktop (2 on tablet and 1 on mobile). You can change these though by tweaking a few of the key values:
 
-  - [Change the number of slides visible at any one time](#)
+  - [Change the number of slides visible at any one time](../Change-the-number-of-slides-visible-at-any-one-time)
