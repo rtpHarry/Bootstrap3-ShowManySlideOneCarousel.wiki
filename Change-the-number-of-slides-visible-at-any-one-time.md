@@ -44,6 +44,6 @@ and change them to this:
 
 As you copy and paste this don't forget that one of the `.item`s has to have an `.active` class or Bootstrap won't like it. I have already set this on the first `.item` so make sure you don't copy over it.
 
-> Side note: The clone actually clones the `:first-child` of what's inside the `.item`. If you change this totally for your own site then make sure you wrap it in a container or it might not clone everything correctly.
+> Side note: The clone actually clones the `:first-child` of what's inside the `.item`. If you change this totally for your own site then make sure you wrap each slide in a container or it might not clone everything correctly.
 
 ## CSS / Less
