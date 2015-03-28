@@ -1,10 +1,8 @@
-# Change the number of slides visible at any one time
-
 By default the code shows 4 panels on desktop (2 on tablet and 1 on mobile). You can change these though by tweaking a few of the key values.
 
 My aim for this project was to make it easy for developers to see how it works and what was needed to be done so it could be customised. This is why it isn't packaged up as a strict 4 panel slider plugin. You need to make changes in the html, css and js to enable the carousel to show a different number of panels.
 
-## A primer to how this works
+## A primer on how this works
 
 The best thing to do is to open up the [CodePen](http://codepen.io/rtpHarry/pen/YPBydd/), sign up or in and the Fork a copy of it using the button along the top.
 
@@ -46,4 +44,6 @@ and change them to this:
 
 As you copy and paste this don't forget that one of the `.item`s has to have an `.active` class or Bootstrap won't like it. I have already set this on the first `.item` so make sure you don't copy over it.
 
-> Side note: The clone actually clones what's inside the `.item` so 
+> Side note: The clone actually clones the `:first-child` of what's inside the `.item`. If you change this totally for your own site then make sure you wrap it in a container or it might not clone everything correctly.
+
+## CSS / Less
