@@ -2,6 +2,8 @@ By default the code shows 4 panels on desktop (2 on tablet and 1 on mobile). You
 
 My aim for this project was to make it easy for developers to see how it works and what was needed to be done so it could be customised. This is why it isn't packaged up as a strict 4 panel slider plugin. You need to make changes in the html, css and js to enable the carousel to show a different number of panels.
 
+This article will take you on a guided tour of the markup. It will show you where the pinch points are to make the customisations and explain the underlying concepts behind the slider.
+
 ## A primer on how this works
 
 The best thing to do is to open up the [CodePen](http://codepen.io/rtpHarry/pen/YPBydd/), sign up or in and the Fork a copy of it using the button along the top.
@@ -112,7 +114,41 @@ Line 13 in the JavaScript source looks like this:
 The `4` is the number of extra slides to clone so update it to `6`.
 
 ## Responsive improvements
-Great! It looks like we have a working show-six-move-one carousel! There is one problem though. Scale the preview window down so it pops to a smaller view and you will see extra, unwanted slide `.item`s sitting underneath. This is what the `cloneditem-*n*` are for. 
+Great! It looks like we have a working show-six-move-one carousel! There is one problem though. Scale the preview window down so it pops to a smaller view and you will see extra, unwanted slide `.item`s sitting underneath. This is what the `.cloneditem-n` classes are for. You will need to add handlers for `.cloneditem-4` and `.cloneditem-5`. 
+
+What exactly are these? Go back the CSS window and scroll down through it. You will see that each of the three responsive breakpoints do some `cloneditem-n` management. To start off with they are all hidden - we don't want any extra cloned slides visible in the single item mobile slider. Edit the block of css at line 19 to include the new extra cloned items:
+
+  .cloneditem-1, 
+  .cloneditem-2, 
+  .cloneditem-3,
+  .cloneditem-4, 
+  .cloneditem-5
+  {
+    display: none;
+  }
+
+The numbers are off-by-one because for a six item slide we only clone an extra 5 items to fill it out.
+
+Now scroll to line 76. The `@screen-sm-min` size should show 3 slides so thats original plus two clones. This means changing this snippet to:
+
+      .cloneditem-1,
+      .cloneditem-2
+      {
+        display: block;
+      }
+
+Notice, instead of hiding them we are now setting them to display.
+
+Last section for `@screen-md-min` size is to show all of the extra clones. We don't need to specify them all though because css is *cascading*. The rules from the `@screen-sm-min` are still being applied. Go to line 128 and replace the block with this so that the last three cloned items are displayed:
+
+      .cloneditem-3,
+      .cloneditem-4, 
+      .cloneditem-5
+      {
+        display: block;
+      }
+
+Good work, you have a fully working, responsive show six move one carousel. Just need to quickly tidy the code up in the next section and you are done.
 
 ## Namespacing your creation
 At the top of the Less file it wraps all of the styles in a `.carousel-showmanymoveone`. Originally I did this so that the code wouldn't clash with other Bootstrap carousels that you might have on the page. Now that you have customised this code to show six move one we should do the same namespacing here - so that you (or your users) don't clash with the original show four move one carousel.
@@ -122,3 +158,17 @@ You can see an example of why this is needed by scrolling down and looking how c
 1. Less: Rename the `.carousel-showmanymoveone` to whatever you like eg `.carousel-showsixmoveone` (line 1 in the sample)
 1. JS: Rename the single instance of `.carousel-showmanymoveone` to your new name (line 10 in the sample)
 1. HTML: Rename the single instance of `.carousel-showmanymoveone` that wraps your carousel (line 12 in the sample)
+
+## Conclusion
+Because of all the changes that are required it would have taken a big scaffolding project or needed us to use JavaScript to manage the generation of the CSS. I felt this was adding needless complexity to the project. 
+
+The article is quite long but that's because we took an annotated tour through the code to get a better understanding of the rationale and the structure of what you're tweaking rather than blindly plugging in values where I say to.
+
+If you need to modify this again then all you really need to remember are the four key elements:
+
+1. Update the html classes for responsive rules
+2. Update the css item widths
+3. Add in the required `.cloneditem-n` management
+4. Tweak the js loop to control the number of cloned items
+
+Again, I wish I could have given credit to the original author that figured out this core technique but it seems they added it to Bootply anonymously. So thank you to the unknown author and I hope you find great ways to use this in your next website!
