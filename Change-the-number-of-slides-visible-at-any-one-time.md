@@ -159,6 +159,11 @@ You can see an example of why this is needed by scrolling down and looking how c
 1. JS: Rename the single instance of `.carousel-showmanymoveone` to your new name (line 10 in the sample)
 1. HTML: Rename the single instance of `.carousel-showmanymoveone` that wraps your carousel (line 12 in the sample)
 
+## Demo
+If you haven't been following along on with this wiki on CodePen you can see a glorious demo of what we just made by clicking here:
+
+  - [Bootstrap 3 - Show SIX Move One](http://codepen.io/rtpHarry/pen/ogVord/)
+
 ## Conclusion
 Because of all the changes that are required it would have taken a big scaffolding project or needed us to use JavaScript to manage the generation of the CSS. I felt this was adding needless complexity to the project. 
 
