@@ -10,7 +10,7 @@ When you are looking at the four panels sliding across your screen, one by one, 
 
 The animation you see is the two panels moving 25% over. At this point the original `.item` has moved off the screen. The three leftover clones can be hidden and because they lined up perfectly with the new slide underneath you can't even tell.
 
-Right click on one of the slides, choose Inspect and you will see whats going on.
+Right click on one of the slides, choose Inspect and you will see what's going on.
 
 ## HTML
 
@@ -82,14 +82,43 @@ At this point I have a block of carousel markup that looks like this:
 ## CSS / Less
 Ok let's take a tour of the markup this project uses. There are a quite a few lines but they mostly just repeat the same things for different responsive widths. The code is mobile-first, like Bootstrap. The mobile version uses 100% width so it doesn't actually need any rules. Then comes the `@screen-sm-min` 768px rules, followed by the `@screen-md-min` 992px and above rules.
 
-Lets do the 992px first as it's what we did last time. The 
+Lets do the 992px first as it's what we did last time. The new number that you are going to use requires a snippet of math. Take a look at this snippet of the 992px section of the Less (trimmed down for brevity):
+
+    @media all and (min-width: 992px)
+        > .item.next
+        { 
+          transform: translate3d(25%, 0, 0);  
+        }    
+
+The core number you will see throughout this section is all 25, some are +25 some are -25 but the digits are the same. To calculate the new number you need to make this calculation:
+
+    100 (total width in percent) / 6 (number of desired items to display) = 16.666
+
+So replace each of the 25's in this section with 16.666 as we only want the slide to move over 16.666% each time. Don't forget, some of the numbers have a `-` at the start, keep the `-` in place, its for when your users click the move left (back) button.
+
+Then do the same for the `@screen-md-min` section `(min-width: 768px)`. Its key number is 50%, eg two slides originally and we want to show three slides now so:
+
+    100 (total width in percent) / 3 (number of desired items to display) = 33.333
+
+Edit each of the `50` instances to say `33.333`.
 
 ## JavaScript
+Each time you made a change to the CodePen it will have reloaded the sample window at the bottom. You might have noticed that the animation was all over the place before. Look at it now and you have an almost working 6 item carousel! The only problem is you're just seeing four of them slide along at a time still.
+
+Line 13 in the JavaScript source looks like this:
+
+    for (var i=1;i<4;i++) {
+
+The `4` is the number of extra slides to clone so update it to `6`.
+
+## Responsive improvements
+Great! It looks like we have a working show-six-move-one carousel! There is one problem though. Scale the preview window down so it pops to a smaller view and you will see extra, unwanted slide `.item`s sitting underneath. This is what the `cloneditem-*n*` are for. 
 
 ## Namespacing your creation
 At the top of the Less file it wraps all of the styles in a `.carousel-showmanymoveone`. Originally I did this so that the code wouldn't clash with other Bootstrap carousels that you might have on the page. Now that you have customised this code to show six move one we should do the same namespacing here - so that you (or your users) don't clash with the original show four move one carousel.
 
+You can see an example of why this is needed by scrolling down and looking how confused the second carousel test is at the bottom of the sample. Fix it by renaming the container at these three pinch points:
+
 1. Less: Rename the `.carousel-showmanymoveone` to whatever you like eg `.carousel-showsixmoveone` (line 1 in the sample)
 1. JS: Rename the single instance of `.carousel-showmanymoveone` to your new name (line 10 in the sample)
 1. HTML: Rename the single instance of `.carousel-showmanymoveone` that wraps your carousel (line 12 in the sample)
-
