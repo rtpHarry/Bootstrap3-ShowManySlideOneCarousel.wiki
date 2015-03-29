@@ -1,8 +1,8 @@
 This article will take you on a guided tour of the source. It will show you where the pinch points are to make the customisations and explain the underlying concepts behind the slider. You will see that editing this sample to work for your websites needs is simple, requiring only four modifications.
 
-By default the code shows 4 panels on desktop (2 on tablet and 1 on mobile). You can change these though by tweaking a few of the key values.
+By default the code shows 4 panels on desktop, 2 on tablet and 1 on mobile. You can change these though by tweaking a few of the key values.
 
-My aim for this project was to make it easy for developers to see how it works and what was needed to be done so it could be customised. This is why it isn't packaged up as a strict 4 panel slider plugin. You need to make changes in the html, css and js to enable the carousel to show a different number of panels.
+My aim for this project was to make it easy for developers to see how it works and what was needed to be done so it could be customised. This is why it isn't packaged up as a strict 4 panel slider plugin. To enable the carousel to show a different number of panels you will need to make changes in the html, css and js.
 
 ## A primer on how this works
 
