@@ -10,7 +10,7 @@ The best thing to do is to open up the [CodePen](http://codepen.io/rtpHarry/pen/
 
 When you are looking at the four panels sliding across your screen, one by one, you are actually looking at a row of clones. When the script starts up it finds the first `.item` and clones the next three items contents into it. Then it repeats that process for every `.item`. 
 
-The animation you see is the two panels moving 25% over. At this point the original `.item` has moved off the screen. The three leftover clones can be hidden and because they lined up perfectly with the new slide underneath you can't even tell.
+The animation you see is the slide moving 25% over. At this point the original `.item` has moved left off the screen but the the three leftover cloned items can still be seen "poking out" to the right as slots 1,2 and 3. At the same time the animation started the next slide appeared in the background with its starting position 25% over to the right. It moved in sync with the top slide. So for a brief second at the end of the animation you see the three cloned items on top plus the fourth item on the right is the underlying slide. Because the new slides match the old slide it simply hides the old slide and the user cannot tell, they just now see the complete new slide and the process starts over again.
 
 Right click on one of the slides, choose Inspect and you will see what's going on.
 
