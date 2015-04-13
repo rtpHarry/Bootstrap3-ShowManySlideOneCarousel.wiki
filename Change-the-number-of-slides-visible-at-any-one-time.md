@@ -6,11 +6,11 @@ My aim for this project was to make it easy for developers to see how it works a
 
 ## A primer on how this works
 
-The best thing to do is to open up the [CodePen](http://codepen.io/rtpHarry/pen/YPBydd/), sign up or in and the Fork a copy of it using the button along the top.
+The best thing to do is to open up the [CodePen](http://codepen.io/rtpHarry/pen/YPBydd/), sign up or in and then Fork a copy of it using the button along the top.
 
 When you are looking at the four panels sliding across your screen, one by one, you are actually looking at a row of clones. When the script starts up it finds the first `.item` and clones the next three items contents into it. Then it repeats that process for every `.item`. 
 
-The animation you see is the slide moving 25% over. At this point the original `.item` has moved left off the screen but the the three leftover cloned items can still be seen "poking out" to the right as slots 1,2 and 3. At the same time the animation started the next slide appeared in the background with its starting position 25% over to the right. It moved in sync with the top slide. So for a brief second at the end of the animation you see the three cloned items on top plus the fourth item on the right is the underlying slide. Because the new slides match the old slide it simply hides the old slide and the user cannot tell, they just now see the complete new slide and the process starts over again.
+The animation you see is the slide moving 25% over. At this point the original `.item` has moved left off the screen but the the three leftover cloned items can still be seen "poking out" to the right as slots 1, 2 and 3. At the same time the animation started the next slide appeared in the background with its starting position 25% over to the right. It moved in sync with the top slide. So for a brief second at the end of the animation you see the three cloned items on top plus the fourth item on the right is the underlying slide. Because the new slides match the old slide it simply hides the old slide and the user cannot tell, they just now see the complete new slide and the process starts over again.
 
 Right click on one of the slides, choose Inspect and you will see what's going on.
 
@@ -28,13 +28,13 @@ Bootstrap has 12 columns so `col-md-3` means you fit:
 
     12 columns / 3 column wide slide = 4 columns will fit on the desktop view
 
-The same calculations hold true for the `col-sm-6`; it fits two columns per view on tablets and `col-sm-12` fits one full width column on mobile.
+The same calculations hold true for the `col-sm-6`; it fits two columns per view on tablets and `col-xs-12` fits one full width column on mobile.
 
 Lets change it so we see 6 slides on desktop, 3 on tablet and still a simple 1 on mobile:
 
     12 / 6 = col-md-2
     12 / 3 = col-sm-4
-    12 / 1 = col-sm-12
+    12 / 1 = col-xs-12
 
 In the html pane, find all the classes in the `#carousel123` carousel that look like this:
 
@@ -42,7 +42,7 @@ In the html pane, find all the classes in the `#carousel123` carousel that look 
 
 and change them to this:
 
-   <div class="col-xs-12 col-sm-4 col-md-2">
+    <div class="col-xs-12 col-sm-4 col-md-2">
 
 As you copy and paste this don't forget that one of the `.item`s has to have an `.active` class or Bootstrap won't like it. I have already set this on the first `.item` so make sure you don't copy over it.
 
@@ -96,7 +96,7 @@ The core number you will see throughout this section is all 25, some are +25 som
 
     100 (total width in percent) / 6 (number of desired items to display) = 16.666
 
-So replace each of the 25's in this section with 16.666 as we only want the slide to move over 16.666% each time. Don't forget, some of the numbers have a `-` at the start, keep the `-` in place, its for when your users click the move left (back) button.
+So replace each of the 25's in this section with 16.666 as we only want the slide to move over 16.666% each time. Don't forget, some of the numbers have a `-` at the start, keep the `-` in place, it's for when your users click the move left (back) button.
 
 Then do the same for the `@screen-md-min` section `(min-width: 768px)`. Its key number is 50%, eg two slides originally and we want to show three slides now so:
 
@@ -129,7 +129,7 @@ What exactly are these? Go back the CSS window and scroll down through it. You w
 
 The numbers are off-by-one because for a six item slide we only clone an extra 5 items to fill it out.
 
-Now scroll to line 76. The `@screen-sm-min` size should show 3 slides so thats original plus two clones. This means changing this snippet to:
+Now scroll to line 76. The `@screen-sm-min` size should show 3 slides so that's original plus two clones. This means changing this snippet to:
 
       .cloneditem-1,
       .cloneditem-2
